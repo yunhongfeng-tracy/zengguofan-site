@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * 曾国藩读书录 — 全局样式
+ * 色彩 token 见 design.md §2；字体见 §3；中文禁用斜体。
+ * 主题通过 <html data-theme="light|dark"> 切换（src/hooks/useTheme.ts）。
+ */
+@layer base {
+  :root {
+    /* 日间模式（默认） */
+    --paper: #f5f0e6;
+    --paper-2: #efe8d9;
+    --paper-3: #e6dcc8;
+    --ink: #2b2620;
+    --ink-2: #55493a;
+    --ink-3: #7a6f5c;
+    --cinnabar: #a4342a;
+    --cinnabar-hi: #b03a2e;
+    --teal: #5d6d6b;
+    --teal-soft: #8fa09d;
+    --gold: #a87e3f;
+    --gold-deep: #8f6b33;
+    --line: rgba(43, 38, 32, 0.14);
+    --line-strong: rgba(43, 38, 32, 0.28);
+
+    --font-serif: "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN",
+      STSong, "Songti SC", SimSun, serif;
+    --font-sans: "Noto Sans SC", -apple-system, "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+    /* shadcn/ui 语义底座（映射到本站色板） */
+    --background: 43 33% 93%;
+    --foreground: 36 16% 15%;
+    --card: 42 28% 89%;
+    --card-foreground: 36 16% 15%;
+    --popover: 42 28% 89%;
+    --popover-foreground: 36 16% 15%;
+    --primary: 5 60% 40%;
+    --primary-foreground: 43 33% 93%;
+    --secondary: 40 22% 84%;
+    --secondary-foreground: 36 16% 15%;
+    --muted: 40 22% 84%;
+    --muted-foreground: 34 14% 42%;
+    --accent: 40 22% 84%;
+    --accent-foreground: 36 16% 15%;
+    --destructive: 5 60% 40%;
+    --destructive-foreground: 43 33% 93%;
+    --border: 36 16% 15%;
+    --input: 36 16% 15%;
+    --ring: 5 60% 40%;
+    --radius: 0.375rem;
+  }
+
+  :root[data-theme="dark"] {
+    /* 夜间模式（深墨底，非纯黑） */
+    --paper: #211d18;
+    --paper-2: #2a251e;
+    --paper-3: #332d23;
+    --ink: #ece3d1;
+    --ink-2: #c4b8a2;
+    --ink-3: #948a75;
+    --cinnabar: #c65f4e;
+    --cinnabar-hi: #d0705c;
+    --teal: #7f918e;
+    --teal-soft: #5a6a67;
+    --gold: #c79a5c;
+    --gold-deep: #a87e3f;
+    --line: rgba(236, 227, 209, 0.14);
+    --line-strong: rgba(236, 227, 209, 0.28);
+
+    --background: 36 16% 11%;
+    --foreground: 40 30% 87%;
+    --card: 36 16% 14%;
+    --card-foreground: 40 30% 87%;
+    --popover: 36 16% 14%;
+    --popover-foreground: 40 30% 87%;
+    --primary: 8 50% 54%;
+    --primary-foreground: 36 16% 11%;
+    --secondary: 38 18% 19%;
+    --secondary-foreground: 40 30% 87%;
+    --muted: 38 18% 19%;
+    --muted-foreground: 38 15% 53%;
+    --accent: 38 18% 19%;
+    --accent-foreground: 40 30% 87%;
+    --destructive: 8 50% 54%;
+    --destructive-foreground: 36 16% 11%;
+    --border: 40 30% 87%;
+    --input: 40 30% 87%;
+    --ring: 8 50% 54%;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    /* 极轻纸张颗粒全局叠加（public/paper-grain.svg） */
+    background-image: url("/paper-grain.svg");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+    /* 主题切换：仅颜色属性 300ms 过渡，无全局闪烁 */
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  :root[data-theme="dark"] body {
+    background-blend-mode: soft-light;
+  }
+
+  /* 中文禁用斜体 */
+  em,
+  i,
+  cite,
+  dfn {
+    font-style: normal;
+  }
+
+  /* 全站键盘可达：2px 朱砂外描边 + 2px offset */
+  :focus-visible {
+    outline: 2px solid var(--cinnabar);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: rgba(164, 52, 42, 0.18);
+  }
+
+  :root[data-theme="dark"] ::selection {
+    background: rgba(198, 95, 78, 0.28);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    letter-spacing: 0.02em;
+  }
+
+  button, input, select, textarea {
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  /* 数字与年代：serif + tabular-nums */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  /* 链接下划线自左向右生长（240ms） */
+  .link-grow {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: left calc(100% - 1px);
+    transition: background-size 240ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    padding-bottom: 2px;
+  }
+  .link-grow:hover,
+  .link-grow:focus-visible {
+    background-size: 100% 1px;
+  }
+  /* 抬升面阴影（极轻） */
+  .shadow-lift {
+    box-shadow: 0 1px 2px rgba(43, 38, 32, 0.05), 0 4px 16px rgba(43, 38, 32, 0.06);
+  }
+  .shadow-lift-hover {
+    box-shadow: 0 1px 2px rgba(43, 38, 32, 0.08), 0 6px 20px rgba(43, 38, 32, 0.1);
+  }
+  :root[data-theme="dark"] .shadow-lift {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.32);
+  }
+  :root[data-theme="dark"] .shadow-lift-hover {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.38), 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

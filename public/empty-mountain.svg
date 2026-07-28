@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none" aria-hidden="true">
+  <!-- 灰青线性山路轮廓：三层远山 + 一条虚线路径 + 一个小节点 -->
+  <g stroke="#5d6d6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 150 L70 108 L118 138 L176 96 L232 130 L312 84" opacity="0.28"/>
+    <path d="M0 168 L56 134 L108 158 L168 122 L224 152 L320 108" opacity="0.45"/>
+    <path d="M0 186 L48 160 L100 180 L160 148 L218 176 L320 136" opacity="0.65"/>
+    <path d="M36 192 C70 178 84 168 108 156 C140 140 158 138 184 122 C210 106 224 96 246 82" stroke-dasharray="5 6" opacity="0.9"/>
+    <circle cx="248" cy="80" r="5"/>
+    <circle cx="248" cy="80" r="1.8" fill="#5d6d6b" stroke="none"/>
+  </g>
+</svg>
