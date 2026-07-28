@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 560" width="40" height="560" aria-hidden="true">
+  <defs>
+    <linearGradient id="axisFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.7" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="axisMask"><rect x="0" y="0" width="40" height="560" fill="url(#axisFade)"/></mask>
+  </defs>
+  <!-- M06 中轴：顶部朱砂印章点 + 朱砂竖线 + 底部渐隐 -->
+  <rect x="11" y="4" width="18" height="18" rx="2" fill="#a4342a"/>
+  <line x1="20" y1="34" x2="20" y2="556" stroke="#a4342a" stroke-width="1.5" stroke-dasharray="6 4" mask="url(#axisMask)"/>
+</svg>

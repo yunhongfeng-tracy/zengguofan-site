@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="曾国藩读书录 — 依据张宏杰《曾国藩传》，以十条现代人生课题与十一个成长里程碑交织双主线，呈现一段有反复、有代价、有局限的长期自我调整。" />
+    <link rel="icon" type="image/svg+xml" href="./logo-seal.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // 首屏前确定主题，避免闪烁（与 src/hooks/useTheme.ts 保持一致）
+      (function () {
+        try {
+          var t = localStorage.getItem('zgf:theme') || 'system';
+          var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <title>曾国藩读书录</title>
+    <script type="module" crossorigin src="./assets/index-CKQe9yVh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DyIwGrTZ.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
